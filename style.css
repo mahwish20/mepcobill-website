@@ -83,3 +83,4 @@ footer{text-align:left}.fgrid{display:grid;gap:2rem;grid-template-columns:repeat
 .bill-controls [hidden]{display:none!important}
 .bill-open{display:inline-block;padding:.9rem 1.25rem;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:700;text-align:center;text-decoration:none}
 .bill-status{min-height:1.65rem}
+@media(max-width:600px){.table{min-width:0;table-layout:fixed}.table th,.table td{padding:.45rem .3rem;overflow-wrap:anywhere}}
