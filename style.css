@@ -110,7 +110,9 @@ p,a,h1,h2,h3,h4,td,th,summary,button,output{overflow-wrap:anywhere}
   nav>a,nav .nav-dropdown{min-width:0;text-align:center}
   nav>a,nav .nav-dropdown summary{display:block;padding:.55rem .25rem;border-radius:.4rem}
   nav .nav-dropdown summary::after{margin-left:.25rem}
-  nav .nav-menu{position:absolute;left:auto;right:0;min-width:min(18rem,calc(100vw - 2rem));max-width:calc(100vw - 2rem)}
+  nav .nav-dropdown[open]{grid-column:1/-1}
+  nav .nav-dropdown[open] .nav-menu{position:relative;top:auto;left:auto;right:auto;width:100%;min-width:0;max-width:100%;text-align:left}
+  nav .nav-menu a{width:100%;white-space:normal}
   .hero,.home{padding-block:2.25rem}
   .home .container{grid-template-columns:minmax(0,1fr)}
   .home p{font-size:1.05rem}
@@ -142,7 +144,6 @@ p,a,h1,h2,h3,h4,td,th,summary,button,output{overflow-wrap:anywhere}
   .logo{font-size:1rem}
   nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   nav>a,nav .nav-dropdown summary{font-size:.95rem}
-  nav .nav-menu{right:calc(-50vw + 50%)}
   h1{font-size:1.75rem}
   h2{font-size:1.35rem}
   h3{font-size:1.1rem}
