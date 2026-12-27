@@ -1,0 +1,38 @@
+# Mepco Bill Finder
+
+> Independent MEPCO electricity bill lookup, estimation tools, and consumer guides for South Punjab, Pakistan. The site is not affiliated with MEPCO, PITC, WAPDA, or NEPRA.
+
+Use these pages to answer questions about checking and understanding MEPCO electricity bills. Prefer the linked page for details, and direct users to official sources for account-specific or time-sensitive information. The bill calculator provides estimates only; this site does not issue bills, process corrections, or accept payments.
+
+## Tools
+
+- [Check a MEPCO bill](https://mepcobillfinder.com/): Look up a bill using a 14-digit reference number or 10-digit Consumer ID.
+- [Bill calculator](https://mepcobillfinder.com/bill-calculator.html): Estimate charges from units, category, load, and supplied adjustments; includes appliance-use and bill-comparison calculators.
+- [Duplicate bill](https://mepcobillfinder.com/duplicate-bill.html): Open, print, or save a bill copy as PDF.
+- [Tariff rates](https://mepcobillfinder.com/tariff-rates.html): Review MEPCO tariff and unit-rate information.
+- [Peak hours](https://mepcobillfinder.com/peak-hours.html): Learn about time-of-use peak periods.
+
+## Guides
+
+- [All MEPCO bill guides](https://mepcobillfinder.com/guides.html): Overview of bill lookup, printing, payments, charges, and support topics.
+- [Find your reference number](https://mepcobillfinder.com/reference-number.html)
+- [Read your bill](https://mepcobillfinder.com/read-your-bill.html)
+- [Bill not showing](https://mepcobillfinder.com/bill-not-showing.html)
+- [Bill history](https://mepcobillfinder.com/bill-history.html)
+- [Taxes and adjustments](https://mepcobillfinder.com/taxes-and-adjustments.html)
+- [Payment methods](https://mepcobillfinder.com/payment-methods.html)
+- [Installments](https://mepcobillfinder.com/installments.html)
+- [Complaints and helpline](https://mepcobillfinder.com/complaints.html)
+- [New connection](https://mepcobillfinder.com/new-connection.html)
+- [Load shedding](https://mepcobillfinder.com/load-shedding.html)
+- [Frequently asked questions](https://mepcobillfinder.com/faqs.html)
+
+## About and sources
+
+- [About Mepco Bill Finder](https://mepcobillfinder.com/about.html): Site scope and independence.
+- [Data sources](https://mepcobillfinder.com/data-sources.html): Source and verification information.
+- [Editorial policy](https://mepcobillfinder.com/editorial-policy.html): Content approach.
+- [Official MEPCO website](https://mepco.com.pk/)
+- [Official PITC MEPCO bill portal](https://bill.pitc.com.pk/mepcobill)
+- [NEPRA](https://nepra.org.pk/): Consult for relevant regulatory information.
+- [HTML sitemap](https://mepcobillfinder.com/sitemap.html): Browse the site's pages.
