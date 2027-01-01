@@ -1,6 +1,13 @@
 const read=()=>{try{return JSON.parse(localStorage.getItem('bills'))||[]}catch{return[]}};
 const save=l=>{try{localStorage.setItem('bills',JSON.stringify(l))}catch{}};
 const add=(box,text,fn)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=text;b.onclick=fn;box.append(b);};
+const menu=document.querySelector('details.menu');
+if(menu){
+  menu.querySelector('nav').addEventListener('click',event=>{
+    if(event.target.closest('a'))menu.open=false;
+  });
+  addEventListener('scroll',()=>{if(menu.open)menu.open=false;},{passive:true});
+}
 // Bill lookup: reference number (refno) or Consumer ID (appno)
 const BASE='https://mepcobillhub.pk/wp-content/plugins/mepco-core/view-bill-mepco.php?connection=U';
 const billView=document.getElementById('bill-view');
@@ -78,7 +85,11 @@ function ready(f,type,v){
   :['Your bill is ready',type==='refno'?'Reference number':'Consumer ID','Open your bill, then use the Print option to print it or save it as PDF.','Open bill','Open bill to download / print','Check another bill'];
   const d=document.createElement('div');d.className='ready';d.setAttribute('role','status');
   d.innerHTML=`<span class="tick">✓</span><h2>${t[0]}</h2><p class="num">${t[1]} <strong dir="ltr">${v}</strong></p><p>${t[2]}</p><button type="button" class="go">${t[3]}</button><button type="button" class="alt">${t[4]}</button><button type="button" class="again">${t[5]}</button>`;
-  const open=()=>location.assign(url.href);
+  const open=()=>{
+    const remember=f.querySelector('.rem input').checked;
+    history.replaceState({billReturn:{source:location.pathname,remember,type,value:remember?v:''}},'','/');
+    location.assign(url.href);
+  };
   d.querySelector('.go').onclick=open;d.querySelector('.alt').onclick=open;
   d.querySelector('.again').onclick=()=>{d.remove();f.classList.remove('done');f.querySelector('#num').value='';};
   f.classList.add('done');f.append(d);
@@ -91,6 +102,27 @@ document.querySelectorAll('form.lookup').forEach((f,i)=>{
   if(last){f.querySelector(`[data-t="${last[0]}"]`)?.click();num.value=last[1];if(box)box.checked=true;}
   box?.addEventListener('change',()=>{if(!box.checked)save([]);});
   if(!i&&!location.hash)num.focus({preventScroll:true});
+});
+
+addEventListener('pageshow',()=>{
+  const back=history.state?.billReturn;
+  if(!back)return;
+  history.replaceState(null,'','/');
+  if(back.source!=='/'&&!back.source.endsWith('/index.html')&&!back.source.endsWith('/')){location.replace('/');return;}
+  const f=document.querySelector('form.lookup:not([id])');
+  if(!f)return;
+  f.querySelector('.ready')?.remove();
+  f.classList.remove('done');
+  const num=f.querySelector('#num'),remember=f.querySelector('.rem input');
+  if(!num)return;
+  if(back.remember){
+    f.querySelector(`[data-t="${back.type}"]`)?.click();
+    num.value=back.value;
+    if(remember)remember.checked=true;
+  }else{
+    num.value='';
+    if(remember)remember.checked=false;
+  }
 });
 
 // Show / instead of /index.html in the address bar
