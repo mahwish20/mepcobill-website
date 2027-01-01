@@ -1,4 +1,4 @@
-# Mepco Bill Finder
+# MEPCO Bill Check
 
 > Independent MEPCO electricity bill lookup, estimation tools, and consumer guides for South Punjab, Pakistan. The site is not affiliated with MEPCO, PITC, WAPDA, or NEPRA.
 
@@ -29,7 +29,7 @@ Use these pages to answer questions about checking and understanding MEPCO elect
 
 ## About and sources
 
-- [About Mepco Bill Finder](https://mepcobillfinder.com/about.html): Site scope and independence.
+- [About MEPCO Bill Check](https://mepcobillfinder.com/about.html): Site scope and independence.
 - [Data sources](https://mepcobillfinder.com/data-sources.html): Source and verification information.
 - [Editorial policy](https://mepcobillfinder.com/editorial-policy.html): Content approach.
 - [Official MEPCO website](https://mepco.com.pk/)

@@ -32,10 +32,7 @@ document.querySelectorAll('form.lookup:not([id])').forEach(f=>{
     const v=i.value.replace(/[\s-]/g,'').replace(/u$/i,''),n=type==='refno'?14:10;
     if(!new RegExp(`^\\d{${n}}$`).test(v)){err.textContent=`Enter all ${n} digits.`;return;}
     if(f.querySelector('.rem input').checked)save([[type,v],...read().filter(x=>x[1]!==v)].slice(0,3));
-    const viewUrl=new URL('bill-view.html',location.href);
-    viewUrl.searchParams.set('type',type);
-    viewUrl.searchParams.set('value',v);
-    location.href=viewUrl.href;};
+    ready(f,type,v);};
 });
 // Calculator
 const c=document.getElementById('calc');
@@ -45,7 +42,7 @@ if(c){const run=()=>{
   if(t==='p'&&u>200)t='n';
   if(t==='l'){e=u*(u<=50?3.95:7.74);fx=0;}
   else if(t==='p'){e=Math.min(u,100)*10.54+Math.max(u-100,0)*13.01;fx=u>100?300:200;}
-  else{const s=[[100,22.44,275],[200,28.91,300],[300,33.10,350],[400,36.46,400],[500,38.95,500],[600,40.22,675],[700,41.85,675],[1e9,47.20,675]].find(x=>u<=x[0]);e=u*s[1];fx=s[2];}
+  else{const s=[[100,22.44,275],[200,28.91,300],[300,33.10,350],[400,36.46,400],[500,38.95,500],[600,40.22,675],[700,41.85,675],[1e9,47.69,675]].find(x=>u<=x[0]);e=u*s[1];fx=s[2];}
   const energy=e+u*(+v('f')),total=(energy*1.015+fx*k)*1.18;
   c.querySelector('#out').textContent='About Rs '+Math.round(total).toLocaleString('en-PK');};
   c.oninput=run;c.onsubmit=e=>e.preventDefault();run();}
@@ -67,3 +64,34 @@ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   gsap.from('.hero .container>*',{y:30,opacity:0,stagger:.15,duration:.8});
   gsap.utils.toArray('.reveal').forEach(el=>gsap.from(el,{y:35,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 90%'}}));}
 
+
+// Back to top and "On this page" highlight
+const up=document.createElement('button');up.type='button';up.className='totop';up.textContent='↑';up.setAttribute('aria-label','Back to top');up.onclick=()=>scrollY<400?location.assign('/'):scrollTo({top:0,behavior:'smooth'});document.body.append(up);
+const spy=[...document.querySelectorAll('aside a')];
+const mark=()=>{const atTop=scrollY<400;up.textContent=atTop?'⌂':'↑';up.setAttribute('aria-label',atTop?'Back to home page':'Back to top');up.hidden=atTop&&/(\/|index\.html)$/.test(location.pathname);let cur=spy[0];spy.forEach(a=>{const s=document.querySelector(a.hash);if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=a;});spy.forEach(a=>a.classList.toggle('on',a===cur));};
+addEventListener('scroll',mark,{passive:true});mark();
+
+// "Bill is ready" panel shown in place of the bill form
+function ready(f,type,v){
+  const ur=f.lang==='ur',url=new URL(BASE);url.searchParams.set(type,v);
+  const t=ur?['آپ کا بل تیار ہے',type==='refno'?'ریفرنس نمبر':'کنزیومر آئی ڈی','بل دیکھیں، پھر پرنٹ کے آپشن سے پرنٹ یا ڈاؤن لوڈ کریں۔','بل کھولیں','ڈاؤن لوڈ / پرنٹ کے لیے بل کھولیں','دوسرا بل چیک کریں']
+  :['Your bill is ready',type==='refno'?'Reference number':'Consumer ID','Open your bill, then use the Print option to print it or save it as PDF.','Open bill','Open bill to download / print','Check another bill'];
+  const d=document.createElement('div');d.className='ready';d.setAttribute('role','status');
+  d.innerHTML=`<span class="tick">✓</span><h2>${t[0]}</h2><p class="num">${t[1]} <strong dir="ltr">${v}</strong></p><p>${t[2]}</p><button type="button" class="go">${t[3]}</button><button type="button" class="alt">${t[4]}</button><button type="button" class="again">${t[5]}</button>`;
+  const open=()=>location.assign(url.href);
+  d.querySelector('.go').onclick=open;d.querySelector('.alt').onclick=open;
+  d.querySelector('.again').onclick=()=>{d.remove();f.classList.remove('done');f.querySelector('#num').value='';};
+  f.classList.add('done');f.append(d);
+}
+
+// Prefill the remembered number and focus the bill box
+document.querySelectorAll('form.lookup').forEach((f,i)=>{
+  const box=f.querySelector('.rem input'),num=f.querySelector('#num'),last=read()[0];
+  if(!num)return;
+  if(last){f.querySelector(`[data-t="${last[0]}"]`)?.click();num.value=last[1];if(box)box.checked=true;}
+  box?.addEventListener('change',()=>{if(!box.checked)save([]);});
+  if(!i&&!location.hash)num.focus({preventScroll:true});
+});
+
+// Show / instead of /index.html in the address bar
+if(location.protocol!=='file:'&&location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);
