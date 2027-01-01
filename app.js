@@ -26,7 +26,7 @@ document.querySelectorAll('form.lookup:not([id])').forEach(f=>{
   const box=f.querySelector('.recent');
   const show=()=>{box.textContent='';const l=read();if(!l.length)return;
     l.forEach(([t,v])=>add(box,v,()=>{f.querySelector(`[data-t="${t}"]`).click();i.value=v;}));
-    add(box,'Clear',()=>{save([]);show();});};
+    add(box,'Clear',()=>{save([]);show();i.value='';err.textContent='';});};
   show();
   f.onsubmit=e=>{e.preventDefault();
     const v=i.value.replace(/[\s-]/g,'').replace(/u$/i,''),n=type==='refno'?14:10;
