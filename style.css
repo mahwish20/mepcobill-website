@@ -84,6 +84,10 @@ footer{text-align:left}.fgrid{display:grid;gap:2rem;grid-template-columns:repeat
 .bill-open{display:inline-block;padding:.9rem 1.25rem;border-radius:.6rem;background:var(--ink);color:#fff;font-weight:700;text-align:center;text-decoration:none}
 .bill-status{min-height:1.65rem}
 @media(max-width:600px){.table{min-width:0;table-layout:fixed}.table th,.table td{padding:.45rem .3rem;overflow-wrap:anywhere}}
+.category-comparison{min-width:0;table-layout:fixed}
+.category-comparison col:first-child{width:28%}
+.category-comparison th,.category-comparison td{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:600px){.category-comparison col:first-child{width:34%}}
 
 /* Responsive safeguards for every screen size */
 html,body{max-width:100%;overflow-x:clip}
