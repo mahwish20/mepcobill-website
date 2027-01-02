@@ -61,8 +61,72 @@ if(p){const tick=()=>{const d=new Date(Date.now()+18e6),m=d.getUTCMonth(),h=d.ge
   p.textContent=(on?'Peak hours are on. They end in ':'Off-peak now. Peak starts in ')+`${left/3600|0}h ${left%3600/60|0}m ${left%60}s`;};tick();setInterval(tick,1000);}
 // Tap-to-explain: sample bill and troubleshooter
 document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>b.closest('section').querySelector('.say').textContent=b.dataset.say);
+const appl=document.getElementById('appl');
+if(appl){
+  const appliances=[
+    ['Fan, 80 W',80],
+    ['LED bulb, 10 W',10],
+    ['TV, 100 W',100],
+    ['Fridge, 150 W',150],
+    ['1 ton AC, 1200 W (typical)',1200],
+    ['2 ton AC, 2400 W (typical)',2400],
+    ['AC, 1500 W (typical)',1500],
+    ['Iron, 1000 W',1000],
+    ['Water pump, 750 W',750],
+    ['Washing machine, 500 W',500],
+    ['Water heater, 2000 W',2000]
+  ];
+  const heading=appl.querySelector('h2'),note=appl.querySelector('small');
+  const list=document.createElement('div'),addButton=document.createElement('button'),output=document.createElement('output');
+  list.className='appliance-list';
+  addButton.type='button';addButton.className='chip add-appliance';addButton.textContent='Add appliance';
+  output.setAttribute('aria-live','polite');
+  appl.replaceChildren(heading,list,addButton,output,note);
+  const addRow=()=>{
+    const row=document.createElement('fieldset'),legend=document.createElement('legend'),deviceLabel=document.createElement('label');
+    const device=document.createElement('select'),quantityLabel=document.createElement('label'),quantity=document.createElement('input');
+    const hoursLabel=document.createElement('label'),hours=document.createElement('input'),remove=document.createElement('button');
+    row.className='appliance-row';legend.textContent='Appliance';row.append(legend);
+    deviceLabel.textContent='Device';device.setAttribute('aria-label','Device');
+    appliances.forEach(([name,watts])=>{const option=document.createElement('option');option.value=watts;option.textContent=name;device.append(option);});
+    deviceLabel.append(device);row.append(deviceLabel);
+    quantity.type='number';quantity.className='appliance-quantity';quantity.min='1';quantity.step='1';quantity.value='1';
+    quantityLabel.textContent='Quantity';quantityLabel.append(quantity);row.append(quantityLabel);
+    hours.type='number';hours.className='appliance-hours';hours.min='0';hours.max='24';hours.step='0.5';hours.value='8';
+    hoursLabel.textContent='Hours per day';hoursLabel.append(hours);row.append(hoursLabel);
+    remove.type='button';remove.className='chip remove-appliance';remove.textContent='Remove';
+    remove.setAttribute('aria-label','Remove appliance');row.append(remove);
+    list.append(row);
+  };
+  const update=()=>{
+    const rows=[...list.querySelectorAll('.appliance-row')];
+    rows.forEach((row,index)=>{
+      row.querySelector('legend').textContent=`Appliance ${index+1}`;
+      row.querySelector('.remove-appliance').disabled=rows.length===1;
+    });
+    const units=rows.reduce((total,row)=>{
+      const device=row.querySelector('select'),quantity=row.querySelector('.appliance-quantity');
+      const hours=row.querySelector('.appliance-hours');
+      const count=quantity.valueAsNumber,dailyHours=hours.valueAsNumber;
+      if(!Number.isInteger(count)||count<1||!Number.isFinite(dailyHours)||dailyHours<0||dailyHours>24)return NaN;
+      return total+(Number(device.value)*count*dailyHours*30/1000);
+    },0);
+    output.textContent=Number.isFinite(units)
+      ?`Estimated total: ${Number(units.toFixed(1)).toLocaleString('en-PK')} units per month`
+      :'Enter a whole quantity of at least 1 and daily hours from 0 to 24 for each appliance.';
+  };
+  addRow();
+  addButton.addEventListener('click',()=>{addRow();update();});
+  list.addEventListener('input',update);
+  list.addEventListener('change',update);
+  list.addEventListener('click',event=>{
+    const remove=event.target.closest('.remove-appliance');
+    if(remove&&list.querySelectorAll('.appliance-row').length>1){remove.closest('.appliance-row').remove();update();}
+  });
+  appl.addEventListener('submit',event=>event.preventDefault());
+  update();
+}
 const calc=(id,fn)=>{const f=document.getElementById(id);if(!f)return;f.oninput=()=>f.querySelector('output').textContent=fn(s=>f.querySelector('#'+s).value);f.onsubmit=e=>{e.preventDefault();f.oninput();};f.onchange=f.oninput;f.oninput();};
-calc('appl',v=>`About ${Math.round(v('w')*v('hr')*v('q')*30/1000)} units a month`);
 calc('high',v=>{if(v('a')===''||v('b')==='')return'Enter both months to compare.';const d=v('b')-v('a');return d>0?`You used ${d} more units.`+(v('b')>200?' You are above 200 units, where higher rates can apply.':''):'Units did not rise. Check adjustments, arrears and billing days.';});
 
 // Motion (skipped for reduced-motion users)
